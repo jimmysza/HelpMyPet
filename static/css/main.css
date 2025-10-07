@@ -1,0 +1,839 @@
+:root {
+    --color-white-100: #fff;
+    --color-white-200: #e6e6e6;
+    --color-white-300: #ccc;
+    --color-white-400: #a6a6a6;
+    --color-white-500: #808080;
+    --color-black-100: #55555e;
+    --color-black-200: #3d3d43;
+    --color-black-300: #242428;
+    --color-black-400: #18181b;
+    --color-blue-100: #bed8fe;
+    --color-blue-200: #91befd;
+    --color-blue-300: #61a1fa;
+    --color-blue-400: #3c8af6;
+    --color-blue-500: #2477eb;
+    --color-blue-600: #1d6bd7;
+    --shadow-small: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    --shadow-medium: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-large: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+*,
+*::before,
+*::after {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    list-style: none;
+    list-style-type: none;
+    text-decoration: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+html {
+    font-size: 100%;
+    box-sizing: inherit;
+    scroll-behavior: smooth;
+    height: -webkit-fill-available;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-black-400);
+    background-color: var(--color-white-100);
+}
+
+body.darkmode {
+    color: var(--color-white-100);
+    background-color: var(--color-black-400);
+}
+
+main {
+    overflow: hidden;
+}
+
+
+a,
+button {
+    cursor: pointer;
+    user-select: none;
+    border: none;
+    outline: none;
+    background: none;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+
+.section {
+    margin: 0 auto;
+    padding: 3rem 0 2rem;
+}
+
+.container {
+    max-width: 75rem;
+    height: auto;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+.paragraph {
+    font-family: inherit;
+    text-wrap: balance;
+    color: inherit;
+}
+
+.heading-xl {
+    font-family: inherit;
+    font-size: clamp(2.648rem, 6vw, 3.241rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+
+.heading-lg {
+    font-family: inherit;
+    font-size: clamp(2.179rem, 5vw, 3.176rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+
+.heading-md {
+    font-family: inherit;
+    font-size: clamp(1.794rem, 4vw, 2.379rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -1px;
+}
+
+.btn {
+    display: inline-block;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+    user-select: none;
+    outline: none;
+    border: none;
+    border-radius: 0.25rem;
+    text-transform: unset;
+    transition: all 0.3s ease-in-out;
+}
+
+.btn-inline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: 0.5rem;
+}
+
+
+.btn-darken svg {
+    rotate: 180deg;
+}
+
+.btn-darken {
+    padding: 0.75rem 2rem;
+    color: var(--color-white-100);
+    background-color: var(--btn-color);
+    box-shadow: var(--shadow-medium);
+}
+
+.btn-darken:hover {
+    background-color: var(--hover-btn);
+}
+
+
+
+.darkmode .btn-darken {
+    background-color: var(--color-blue-500);
+}
+
+.header {
+    position: relative;
+
+    z-index: 100;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    background-color: var(--main-color);
+    box-shadow: var(--shadow-medium);
+}
+
+.darkmode .header {
+    background-color: var(--color-black-400);
+}
+
+.navbar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    align-content: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 4rem;
+    margin: 0 auto;
+}
+
+.brand {
+    font-family: inherit;
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.25;
+    margin-right: auto;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    color: var(--color-white-100);
+}
+
+.darkmode .brand {
+    color: var(--color-white-100);
+}
+
+.menu {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    z-index: 10;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    color: var(--color-black-400);
+    background-color: var(--main-color);
+    box-shadow: var(--shadow-medium);
+    transition: all 0.3s ease;
+}
+
+.darkmode .menu {
+    color: var(--color-white-100);
+    background-color: var(--color-black-400);
+}
+
+.menu.is-active {
+    left: 0;
+}
+
+.menu-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    row-gap: 1.25rem;
+    margin-top: 7rem;
+}
+
+.menu-link {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: inherit;
+    text-transform: uppercase;
+    color: var(--color-white-100);
+    transition: all 0.3s ease;
+}
+
+.nav-perfil {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-perfil a svg:active {
+    color: white;
+}
+
+.nav-perfil a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-perfil>a>img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    position: relative;
+
+}
+
+.nav-forms a {
+    color: white;
+}
+
+.nav-forms {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    font-weight: bold;
+    margin-top: 30px;
+}
+
+
+
+.nav-forms a:nth-child(2) {
+    border-radius: 29px;
+    background-color: white;
+    padding: 4px 10px;
+    color: blueviolet;
+}
+
+.nav-forms a:last-child {
+    border-radius: 29px;
+    background-color: var(--btn-color);
+    padding: 4px 10px;
+    color: white;
+}
+
+
+
+
+
+.burger {
+    position: relative;
+    display: block;
+    cursor: pointer;
+    user-select: none;
+    order: -1;
+    z-index: 12;
+    width: 1.6rem;
+    height: 1.15rem;
+    margin-right: 1.25rem;
+    border: none;
+    outline: none;
+    background: none;
+    visibility: visible;
+    transform: rotate(0deg);
+    transition: 0.35s ease;
+}
+
+@media only screen and (min-width: 48rem) {
+    .burger {
+        display: none;
+        visibility: hidden;
+    }
+}
+
+.burger-line {
+    position: absolute;
+    display: block;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border: none;
+    outline: none;
+    opacity: 1;
+    border-radius: 1rem;
+    transform: rotate(0deg);
+    background-color: var(--color-black-300);
+    transition: 0.25s ease-in-out;
+}
+
+.darkmode .burger-line {
+    background-color: var(--color-white-100);
+}
+
+.burger-line:nth-child(1) {
+    top: 0px;
+}
+
+.burger-line:nth-child(2) {
+    top: 0.5rem;
+    width: 70%;
+}
+
+.burger-line:nth-child(3) {
+    top: 1rem;
+}
+
+.burger.is-active .burger-line:nth-child(1) {
+    top: 0.5rem;
+    transform: rotate(135deg);
+}
+
+.burger.is-active .burger-line:nth-child(2) {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.burger.is-active .burger-line:nth-child(3) {
+    top: 0.5rem;
+    transform: rotate(-135deg);
+}
+
+
+.banner-column {
+    position: relative;
+    display: grid;
+    align-items: center;
+    row-gap: 2rem;
+}
+
+@media only screen and (min-width: 48rem) {
+    .banner-column {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        justify-content: center;
+        margin-top: 4rem;
+    }
+}
+
+@media only screen and (min-width: 64rem) {
+    .banner-column {
+        grid-template-columns: 1fr max-content;
+        column-gap: 2rem;
+    }
+}
+
+.banner-image {
+    display: block;
+    max-width: 25rem;
+    height: auto;
+    object-fit: cover;
+    justify-self: center;
+}
+
+@media only screen and (min-width: 48rem) {
+    .banner-image {
+        order: 1;
+        max-width: 28rem;
+        height: auto;
+    }
+}
+
+@media only screen and (min-width: 64rem) {
+    .banner-image {
+        max-width: 33rem;
+        height: auto;
+    }
+}
+
+.banner-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 1.5rem;
+}
+
+
+/*Shop*/
+
+/* ---------- Shop (mobile-first, grid sin overflow) ---------- */
+.shop {
+    width: 100%;
+    padding: 50px 20px;
+}
+
+@media only screen and (min-width: 50rem) {
+    .shop {
+        padding: 100px 100px;
+    }
+}
+
+.shop h2 {
+    text-align: left;
+    font-size: clamp(2.648rem, 6vw, 2.241rem);
+    font-weight: 700;
+    color: var(--darker-titulos);
+    margin-bottom: 30px;
+}
+
+.shop p {
+
+    margin-bottom: 30px;
+}
+
+/* Grid que se encoge sin overflow */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,
+            minmax(min(280px, 100%), 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 0px;
+    justify-content: center;
+    /* centra el grid si sobra ancho */
+}
+
+/* Tarjeta idéntica a tu diseño original */
+.card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    gap: 10px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.content-card {
+    padding: 20px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.texts-card h3 {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--texto-fuerte);
+}
+
+.texts-card p {
+    font-size: 0.8rem;
+    color: var(--texto-fuerte);
+    min-height: 65px;
+}
+
+.price {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--fondo-oscuro);
+    margin-top: auto;
+    /* empuja el botón abajo si usas flex */
+}
+
+/*Mascotas perdidas*/
+.Missed-Pets {
+    width: 100%;
+    max-width: 100%;
+    padding: 100px 20px;
+    background: var(--fondo-oscuro);
+}
+
+@media only screen and (min-width: 50rem) {
+    .Missed-Pets {
+        padding: 100px 100px;
+    }
+}
+
+.Missed-Pets h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-white-100);
+    margin-bottom: 40px;
+}
+
+.mascotas-perdidas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(min(250px, 100%), 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+}
+
+
+.carousel-container.carousel-active .mascotas-perdidas {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    gap: 24px;
+    scroll-snap-type: x mandatory;
+}
+
+.carousel-container.carousel-active .card-perdidas {
+    flex: 0 0 300px;
+    scroll-snap-align: start;
+}
+
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background: var(--main-color);
+    color: white;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    padding: 1rem;
+    border-radius: 100%;
+    opacity: 0.7;
+    transition: opacity .2s;
+}
+
+.arrow:hover {
+    opacity: 1;
+}
+
+.arrow.prev {
+    left: 10px;
+}
+
+.arrow.next {
+    right: 10px;
+}
+
+.carousel-container.carousel-active .mascotas-perdidas {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    gap: 24px;
+    scroll-snap-type: x mandatory;
+
+    
+    scrollbar-width: none;
+    
+}
+
+.carousel-container.carousel-active .mascotas-perdidas::-webkit-scrollbar {
+    display: none;
+    
+}
+
+
+/* Tarjeta */
+
+.card-perdidas {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform .3s ease, box-shadow .3s ease;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    text-align: center;
+}
+
+.card-perdidas:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card-perdidas img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+.card-perdidas h3 {
+    font-size: 1.5rem;
+    margin: 15px 0 5px;
+    color: var(--darker-titulos);
+}
+
+.card-perdidas p {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.btn-ver-info {
+    display: inline-block;
+    margin: 0 auto 20px;
+    padding: 10px 25px;
+    background: var(--main-color);
+    color: #fff;
+    border-radius: 20px;
+    font-weight: bold;
+    transition: background .3s ease;
+}
+
+.btn-ver-info:hover {
+    background: var(--hover-btn);
+}
+
+/* Mensaje cuando no hay datos */
+.mensaje-no-perdidos {
+    background: #f8f9fa;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    color: #555;
+    margin: 0 auto;
+    grid-column: span 3; /* Ocupa 2 columnas */
+    width: 100%;
+}
+
+/* Estilo para la imagen de la mascota dentro de la tarjeta */
+.card-perdidas img {
+    width: 100%;
+    /* La imagen ocupa el 100% del ancho de su contenedor */
+    height: 250px;
+    /* **Aquí fijamos la altura a un valor específico** */
+    object-fit: cover;
+    /* **¡Esta es la clave!** Cubre el espacio, recortando si es necesario, sin estirar la imagen */
+    border-top-left-radius: 15px;
+    /* Para que las esquinas de la imagen coincidan con la tarjeta */
+    border-top-right-radius: 15px;
+}
+
+.cart-count {
+    background-color: var(--main-color);
+    /* Rojo */
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 0.8rem;
+    vertical-align: top;
+}
+
+/* ---------- Footer base (mobile) ---------- */
+.site-footer {
+    background-color: var(--hover-btn);
+    color: var(--color-white-100);
+    padding: 2.5rem 1.25rem 1rem;
+    font-family: "Poppins", sans-serif;
+}
+
+
+.footer-col h2 {
+    margin-bottom: 20px;
+}
+
+.footer-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 75rem;
+    margin: 0 auto;
+}
+
+.footer-col h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-white-100);
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col a {
+    color: var(--color-white-200);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    transition: color 0.25s;
+}
+
+.footer-col a:hover {
+    color: var(--main-color);
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-black-300);
+    font-size: 0.85rem;
+    color: var(--color-white-300);
+}
+
+/* ---------- Tablets - 768px  ---------- */
+@media only screen and (min-width: 48rem) {
+    .footer-container {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .footer-col {
+        flex: 1 1 45%;
+        /* dos columnas */
+    }
+
+    .card-perdidas {
+        max-width: 100%;
+        min-width: none;
+    }
+}
+
+@media only screen and (min-width: 48rem) {
+
+
+    .menu {
+        position: relative;
+        top: 0;
+        left: 0;
+        width: auto;
+        height: auto;
+        padding: 0rem;
+        margin-left: auto;
+        background: none;
+        box-shadow: none;
+        transition: unset;
+    }
+
+    .menu-inner {
+        display: flex;
+        flex-direction: row;
+        column-gap: 2rem;
+        margin: 0 auto;
+    }
+
+    .menu-link {
+        text-transform: capitalize;
+    }
+
+    ul .nav-forms {
+        flex-direction: row;
+        margin-top: 0px;
+    }
+
+}
+
+/* ---------- Desktop - 1024 px ---------- */
+@media only screen and (min-width: 64rem) {
+    .footer-col {
+        flex: 1 1 20%;
+        /* cuatro columnas */
+    }
+
+    .card-perdidas {
+        max-width: 368px;
+        min-width: 368px;
+    }
+}
+
+
+
+
+a.cart-svg {
+
+    height: 23px;
+}

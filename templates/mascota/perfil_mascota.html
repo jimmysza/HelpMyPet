@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle de Mascota</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+
+    <style>
+        body {
+            background: var(--main-color);
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: fit-content;
+            margin: 0 auto;
+            margin-top: 20px;
+            background: white;
+            max-width: 400px;
+            border-radius: 18px;
+            margin-bottom: 40px;
+        }
+
+        .card-img {
+            width: 100%;
+            height: fit-content;
+
+            display: flex;
+            justify-content: center;
+            border-radius: 18px 18px 0px 0px;
+        }
+
+        .card-img img {
+            width: 100%;
+            border-radius: 18px 18px 0px 0px;
+            max-width: 100%;
+            height: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            min-width: 400px;
+            min-height: 400px;
+            margin: 0 auto;
+            cursor: pointer;
+        }
+
+        .banner {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 10px 0px;
+        }
+
+        .titulo-mascota {
+            width: 100%;
+            padding: 15px 0px;
+            border-bottom: 1px solid #9c9c9c;
+        }
+
+        .informacion-mascota {
+            width: 100%;
+            padding: 10px 30px;
+            border-bottom: 1px solid #9c9c9c;
+        }
+
+        .informacion-mascota>div {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 2px 0px;
+        }
+
+        h4 {
+            font-size: 17px;
+            margin: 0;
+            font-weight: 500;
+            color: #000;
+        }
+
+        .banner div p {
+            margin: 0;
+            color: #a7a3a3;
+        }
+
+
+
+        .button {
+            margin: 20px 0px;
+        }
+
+
+        .btn-success {
+            display: inline-block;
+            background: #25d366;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+            border: 0;
+            box-shadow: inset 0.4px 1px 4px var(--edge-light);
+
+            transition: all 0.1s var(--bezier);
+        }
+
+        .btn-success:hover {
+            background: #1da851;
+
+
+            --edge-light: hsla(0, 0%, 50%, 1);
+            text-shadow: 0px 0px 10px var(--text-light);
+            box-shadow: inset 0.4px 1px 4px var(--edge-light),
+                2px 4px 8px hsla(0, 0%, 0%, 0.295);
+            transform: scale(1.1);
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .bg-success {
+            background: #28a745;
+            color: #fff;
+        }
+
+        .bg-danger {
+            background: #dc3545;
+            color: #fff;
+        }
+
+        .fs-3 {
+            font-size: 1.2rem;
+        }
+
+        /* Modal simple */
+        .modal-custom {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-custom img {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 12px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.6);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        [role="alert"] {
+            width: 90%;
+            font-size: 1rem;
+            padding: 1rem 1.5rem;
+            margin: 1rem auto;
+            border-radius: 8px;
+            max-width: 500px;
+            text-align: center;
+            line-height: 1.5;
+            font-weight: 500;
+            box-sizing: border-box;
+        }
+
+        /* Caso mascota desaparecida (rojo) */
+        [role="alert"].alerta-danger {
+            background-color: #ffe5e5;
+            color: #b30000;
+            border: 1px solid #ffb3b3;
+        }
+
+        /* Caso mascota activa (verde/azul suave) */
+        [role="alert"].alerta-info {
+            background-color: #e6f7ff;
+            color: #005580;
+            border: 1px solid #99e0ff;
+        }
+
+
+
+        .return:hover {
+            outline: 1px solid var(--hover-btn);
+            outline-offset: 3px
+        }
+
+        .return {
+            background-color: var(--fondo-oscuro);
+            color: white;
+        }
+    </style>
+</head>
+
+<body data-mascota-id="{{ mascota.id }}">
+
+    <a class="return" href="{{ url_for('home') }}">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                d="m4 10l-.707.707L2.586 10l.707-.707zm17 8a1 1 0 1 1-2 0zM8.293 15.707l-5-5l1.414-1.414l5 5zm-5-6.414l5-5l1.414 1.414l-5 5zM4 9h10v2H4zm17 7v2h-2v-2zm-7-7a7 7 0 0 1 7 7h-2a5 5 0 0 0-5-5z" />
+        </svg>
+        <span>vuelvo al menu</span>
+    </a>
+    <div class="container ">
+        <div class="card">
+            <div class="card-img">
+                {% if mascota.foto %}
+                {# CORRECCIÓN: Se usa url_for para la ruta de la imagen #}
+                <img src="{{ url_for('static', filename='uploads/mascotas/' + mascota.foto) }}"
+                    alt="Foto de {{ mascota.nombre_mascota }}" id="fotoMascota">
+                {% else %}
+                <span class="text-muted">No hay foto disponible.</span>
+                {% endif %}
+            </div>
+
+            <div class="banner">
+                <div class="titulo-mascota">
+                    {# CORRECCIÓN: La variable es 'nombre_mascota' #}
+                    <h1>{{ mascota.nombre_mascota }}</h1>
+                    <p>Mascota</p>
+                </div>
+                <div class="informacion-mascota">
+                    <div>
+                        <h4 scope="row">Propietario: </h4>
+                        {# CORRECCIÓN: La variable es 'nombre_dueño' #}
+                        <p>{{ mascota.nombre_dueño }}</p>
+                    </div>
+                    <div>
+                        <h4 scope="row">Teléfono: </h4>
+                        <p>{{ mascota.telefono }}</p>
+                    </div>
+                    <div>
+                        <h4 scope="row">Email: </h4>
+                        {# CORRECCIÓN: La variable es 'correo' #}
+                        <p>{{ mascota.email_dueño}}</p>
+                    </div>
+                    <div class="estado">
+                        <h4 scope="row">Estado</h4>
+                        <p>
+                            {# CORRECCIÓN: El valor en la BBDD es 'activo' #}
+                            {% if mascota.estado == "activo" %}
+                            <span class="badge bg-success fs-3">Activa</span>
+                            {% else %}
+                            <span class="badge bg-danger fs-3">Desaparecida</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button">
+                {# CORRECCIÓN: Se usan las variables correctas para el enlace de WhatsApp #}
+                <a href="https://wa.me/57{{ mascota.telefono }}?text=Hola,%20acabo%20de%20encontrar%20a%20tu%20mascota%20{{ mascota.nombre_mascota }}.%20¡Por%20favor%20llámame!"
+                    target="_blank" class="btn-success">
+                    Contactar Propietario via WhatsApp
+                </a>
+            </div>
+
+            {% if mascota.estado != "activo" %}
+            <div class="alerta-danger" role="alert">
+                ¡Por favor llama a su dueño {{ mascota.nombre_dueño }} de inmediato! al numero {{ mascota.telefono }} o
+                escribele al email {{ mascota.correo }}. ¡Urgente!
+            </div>
+            {% else %}
+            <div class="alerta-info" role="alert">
+                La mascota no está reportada como perdida, pero te recomendamos llamar a su dueño. Tel: {{
+                mascota.telefono }}. ¡Gracias por cuidarla!
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div id="fotoModal" class="modal-custom">
+        <span class="modal-close">&times;</span>
+        {% if mascota.foto %}
+        {# CORRECCIÓN: Se usa url_for también para la imagen del modal #}
+        <img src="{{ url_for('static', filename='uploads/mascotas/' + mascota.foto) }}"
+            alt="Foto de {{ mascota.nombre_mascota }}">
+        {% endif %}
+    </div>
+
+        <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Lógica para el Modal de la Foto ---
+            const photoModal = document.getElementById("fotoModal");
+            if (photoModal) {
+                const closeBtn = photoModal.querySelector(".modal-close");
+                const imgTrigger = document.getElementById("fotoMascota");
+
+                if (imgTrigger) {
+                    imgTrigger.addEventListener("click", () => photoModal.style.display = "flex");
+                }
+                if (closeBtn) {
+                    closeBtn.addEventListener("click", () => photoModal.style.display = "none");
+                }
+                photoModal.addEventListener("click", (e) => {
+                    if (e.target === photoModal) {
+                        photoModal.style.display = "none";
+                    }
+                });
+            }
+
+            // --- Lógica para la Notificación (Ahora es robusta) ---
+
+            const mascotaId = document.body.dataset.mascotaId;
+
+            // 1. Función reutilizable para enviar la notificación
+            const notificarAlDueno = (lat, lon) => {
+                if (!mascotaId) {
+                    console.error("No se encontró el ID de la mascota.");
+                    return;
+                }
+                
+                console.log(`Enviando notificación. Lat: ${lat}, Lon: ${lon}`);
+
+                fetch('/notificar-escaneo', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        mascota_id: mascotaId,
+                        lat: lat,
+                        lon: lon
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log("Notificación enviada:", data.status);
+                    // Opcional: puedes mostrar un pequeño mensaje de confirmación
+                    // alert("El dueño ha sido notificado."); 
+                })
+                .catch(error => {
+                    console.error("Error al enviar la notificación:", error);
+                });
+            };
+
+            // 2. Lógica principal que se ejecuta al cargar la página
+            if (navigator.geolocation) {
+                console.log("Intentando obtener ubicación...");
+                navigator.geolocation.getCurrentPosition(
+                    // Función si tiene ÉXITO
+                    (posicion) => {
+                        console.log("Ubicación obtenida.");
+                        notificarAlDueno(posicion.coords.latitude, posicion.coords.longitude);
+                    },
+                    // Función si FALLA (ubicación desactivada, permiso denegado, etc.)
+                    (error) => {
+                        console.warn("No se pudo obtener la ubicación:", error.message);
+                        // ¡CLAVE! Enviamos la notificación de todas formas con ubicación nula
+                        notificarAlDueno(null, null);
+                    }
+                );
+            } else {
+                // Si el navegador es muy antiguo y no soporta geolocalización
+                console.error("Geolocalización no es soportada por este navegador.");
+                notificarAlDueno(null, null);
+            }
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/adminBd.css') }}">
+
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/logo.webp') }}">
+
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Mi Historial de Compras - HelpMyPets</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .product-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+        }
+
+        .card-compras {
+            margin-top: 20px;
+            width: 100%;
+            max-width: 100%;
+
+        }
+    </style>
+</head>
+
+<body>
+    <section class="container-manager ">
+
+        <!-- Sidebar -->
+        {% if compraste == "si" %}
+        <div class="alert alert-success">
+            ✅ ¡Tu compra se realizó con éxito!
+        </div>
+        {% endif %}
+
+        {% include 'componentes/sidebar.html' %}
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <div class="header_db">
+
+                <div class="flex-c gap-3">
+                    <svg id="hideBar" class="hidebar-dashboard" xmlns="http://www.w3.org/2000/svg" width="24"
+                        height="24" viewBox="0 0 24 24">
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                            stroke-width="1.5"
+                            d="M15 3.5v17M3 9.4c0-2.24 0-3.36.436-4.216a4 4 0 0 1 1.748-1.748C6.04 3 7.16 3 9.4 3h5.2c2.24 0 3.36 0 4.216.436a4 4 0 0 1 1.748 1.748C21 6.04 21 7.16 21 9.4v5.2c0 2.24 0 3.36-.436 4.216a4 4 0 0 1-1.748 1.748C17.96 21 16.84 21 14.6 21H9.4c-2.24 0-3.36 0-4.216-.436a4 4 0 0 1-1.748-1.748C3 17.96 3 16.84 3 14.6z" />
+                    </svg>
+                    <nav aria-label="Breadcrumb">
+                        <ol class="breadcrumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+                            <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                                <a itemprop="item" href="/">
+                                    <span itemprop="name">Inicio</span>
+                                </a>
+                                <meta itemprop="position" content="1" />
+                            </li>
+
+                            <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                                <a itemprop="item">
+                                    <span itemprop="name">Historial de Compras</span>
+                                </a>
+                                <meta itemprop="position" content="2" />
+                            </li>
+
+                        </ol>
+                    </nav>
+
+                </div>
+            </div>
+
+
+            <!-- Filtros y Botones -->
+            <div class="filtro_db">
+
+                <div class="Identifier-Dashboard">
+                    <div class="svg-contain">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24">
+                            <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round"
+                                stroke-width="2">
+                                <path
+                                    d="M3.977 9.84A2 2 0 0 1 5.971 8h12.058a2 2 0 0 1 1.994 1.84l.803 10A2 2 0 0 1 18.833 22H5.167a2 2 0 0 1-1.993-2.16z" />
+                                <path d="M16 11V6a4 4 0 0 0-4-4v0a4 4 0 0 0-4 4v5" />
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="id-content">
+                        <h1>Historial de Compras</h1>
+                        <p>Organiza tus Compras</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!--  -->
+            <hr>
+
+            {% if pedidos %}
+            {% for pedido in pedidos %}
+            <div class="card-compras card mb-4 shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center">
+                        <span class="me-3"><strong>#{{ pedido.id }}</strong></span>
+                        <span class="me-3"><strong>Total: ${{ "%.2f"|format(pedido.total) }}</strong></span>
+                        {% if pedido.fecha %}
+                        <span class="text-white-50">Fecha: {{ pedido.fecha.strftime('%d/%m/%Y') }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        {% for item in pedido.detalles %}
+                        <li class="list-group-item d-flex align-items-center">
+
+                            <!-- ===== ESTA ES LA LÍNEA CLAVE ===== -->
+                            <!-- Construye la URL de la imagen del producto. Si no hay imagen, muestra un placeholder. -->
+                            <img src="{{ url_for('static', filename='uploads/productos/' + item.imagen) if item.imagen else 'https://placehold.co/80x80/EFEFEF/AAAAAA&text=Sin+Imagen' }}"
+                                alt="Foto de {{ item.nombre }}" class="img-thumbnail me-3 product-image">
+
+                            <div class="flex-grow-1">
+                                <h5 class="mb-1">{{ item.nombre }}</h5>
+                                <p class="mb-0 text-muted">
+                                    Cantidad: {{ item.cantidad }} &times; ${{ "%.2f"|format(item.precio) }} c/u
+                                </p>
+                            </div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="alert alert-info mt-4" role="alert">
+                Aún no has realizado ninguna compra. ¡Visita nuestra <a href="{{ url_for('home') }}"
+                    class="alert-link">tienda</a> para empezar!
+            </div>
+            {% endif %}
+            </div>
+        </main>
+
+        </div>
+        <!-- Modal para Agregar -->
+        <div class="modal modal-add">
+
+            <form method="post" action="{{ url_for('nueva_mascota') }}" enctype="multipart/form-data">
+                <div class="form-heading">
+                    <h2>Agregar Mascota</h2>
+                    <p>Agrega los datos de la Mascota</p>
+                    <span class=" close-modal close-btn-modal">&times;</span>
+                </div>
+
+                <div class="inputs-form">
+
+                    <label for="nombre">Nombre Mascota <span class="red">*</span></label>
+                    <input id="nombre" type="text" name="nombre" required />
+
+
+
+
+                    <div class=" div6 input-img">
+                        <label for="file" class="file-upload-label">
+                            <div class="file-upload-design">
+                                <svg viewBox="0 0 640 512" height="1em">
+                                    <path
+                                        d="M144 480C64.5 480 0 415.5 0 336c0-62.8 40.2-116.2 96.2-135.9c-.1-2.7-.2-5.4-.2-8.1c0-88.4 71.6-160 160-160c59.3 0 111 32.2 138.7 80.2C409.9 102 428.3 96 448 96c53 0 96 43 96 96c0 12.2-2.3 23.8-6.4 34.6C596 238.4 640 290.1 640 352c0 70.7-57.3 128-128 128H144zm79-217c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l39-39V392c0 13.3 10.7 24 24 24s24-10.7 24-24V257.9l39 39c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-80-80c-9.4-9.4-24.6-9.4-33.9 0l-80 80z">
+                                    </path>
+                                </svg>
+                                <div class="flex-c">
+
+
+                                    <p class="bold">Arrastra y suelta</p>
+                                    <p>o</p>
+                                    <span class="browse-button">Buscar archivo</span>
+                                </div>
+                            </div>
+                            <input id="file" type="file" name="foto" />
+                        </label>
+                    </div>
+                    <div class="preview-container" style="margin-top:10px;">
+                        <img id="preview" src="" alt="Vista previa"
+                            style="display:none; max-width:200px; border:1px solid #ccc; border-radius:8px;" />
+                    </div>
+
+                    <div class="btnSubmit">
+                        <button type="submit" class="btn-submit">Agregar</button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+
+        <!-- Modal para Eliminar , borre close btn-->
+        <div class="modal modal-delete">
+
+            <form class="card" id="delete-form" method="post" action="">
+                <div class="header">
+                    <div class="image">
+                        <svg aria-hidden="true" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"
+                            fill="none">
+                            <path
+                                d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"
+                                stroke-linejoin="round" stroke-linecap="round"></path>
+                        </svg>
+                    </div>
+                    <div class="content">
+                        <span class="title">Eliminando Mascota</span>
+                        <p class="message" id="delete-confirmation-message">
+                            ¿Estás seguro de que quieres eliminar esta mascota? Sus datos serán eliminados
+                            permanentemente.
+                        </p>
+                    </div>
+                    <div class="actions">
+                        <button type="submit" id="delete-confirm-btn" class="delete-btn desactivate">Eliminar</button>
+                        <button class="cancel close-btn-modal" type="button">Cancelar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <!-- Modal para Editar -->
+        <div class="modal modal-add modal-edit" id="actividadMascota">
+
+            <form id="edit-form" method="post" action="">
+                <div class="form-heading">
+                    <h2 id="modalTitle">Editar Mascota</h2>
+                    <p id="modalSubtitle">Edita los datos de la Mascota</p>
+                    <span class="close-modal close-edit">&times;</span>
+                </div>
+
+                <div class="inputs-form">
+                    <label for="edit-nombre">Nombre Mascota <span class="red">*</span></label>
+                    <input id="edit-nombre" type="text" name="nombre" required />
+
+                    <label for="edit-estado" style="margin-top: 15px;">Estado</label>
+                    <select id="edit-estado" name="estado">
+                        <option value="activo">Activo</option>
+                        <option value="perdido">Perdido</option>
+                    </select>
+
+                    <div class="btnSubmit" style="margin-top: 20px;">
+                        <button type="submit" class="btn-submit">Guardar Cambios</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <div class="custom-modal modal-foto">
+        <div class="custom-modal-content">
+            <span class="close-btn-modal-mascota">&times;</span>
+            <h3>FOTO MASCOTA</h3>
+            <img id="modalImageFoto" src="">
+        </div>
+    </div>
+    <div class="custom-modal modal-qr">
+        <div class="custom-modal-content">
+            <span class="close-btn-modal-mascota">&times;</span>
+            <h3>CODIGO QR</h3>
+            <img id="modalImageQr" src="">
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+
+</html>

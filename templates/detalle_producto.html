@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/logo.webp') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {# El título de la página cambia dinámicamente según el producto #}
+    <title>{{ producto.nombre }} - HelpMyPets</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f9f9f9;
+        }
+
+        .producto-container {
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 900px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px S20px rgba(0, 0, 0, 0.1);
+        }
+
+        .producto-imagen {
+            flex: 1;
+            min-width: 300px;
+            /* Ancho mínimo para la imagen */
+            padding-right: 30px;
+        }
+
+        .producto-imagen img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .producto-info {
+            flex: 1;
+            min-width: 300px;
+            /* Ancho mínimo para la información */
+        }
+
+        .producto-info h1 {
+            font-size: 2.5rem;
+            margin-top: 0;
+            color: #333;
+        }
+
+        .producto-precio {
+            font-size: 2rem;
+            color: var(--main-color);
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .producto-descripcion {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .add-to-cart-form {
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .add-to-cart-form input[type="number"] {
+            width: 70px;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        .btn-comprar {
+            padding: 15px 30px;
+            background-color: var(--main-color);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-comprar:hover {
+            background-color: var(--hover-btn);
+        }
+
+        .enlace-volver {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #4E73DF;
+            border: 1px solid #4e72dfcc;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="producto-container">
+        <div class="producto-imagen">
+            <img src="{{ url_for('static', filename='images/' + producto.imagen) }}"
+                alt="Foto de {{ producto.nombre }}">
+        </div>
+        <div class="producto-info">
+            <h1>{{ producto.nombre }}</h1>
+
+            <p class="producto-precio">${{ "%.2f"|format(producto.precio) }}</p>
+
+            <p class="producto-descripcion">{{ producto.descripcion }}</p>
+
+            <form class="add-to-cart-form" action="{{ url_for('add_to_cart') }}" method="post">
+
+                <input type="hidden" name="producto_id" value="{{ producto.id }}">
+
+                <label for="cantidad">Cantidad:</label>
+                <input type="number" id="cantidad" name="cantidad" value="1" min="1">
+
+                <button type="submit" class="btn-comprar">Añadir al Carrito</button>
+            </form>
+
+            <a href="{{ url_for('home') }}#shop" class="enlace-volver">&larr; Volver a la tienda</a>
+        </div>
+    </div>
+</body>
+
+</html>

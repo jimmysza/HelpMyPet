@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/logo.webp') }}">
+    <title>Alerta de Escaneo</title>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding: 20px;">
+    <div style="max-width: 600px; margin: auto; border: 1px solid #ddd; padding: 20px; border-radius: 10px;">
+        <h1 style="color: #4E73DF;">¡Alguien ha visto a {{ mascota.nombre_mascota }}!</h1>
+        <p>Hola, {{ mascota.nombre_dueño }}.</p>
+        <p>
+            Te notificamos que el código QR de tu mascota <strong>{{ mascota.nombre_mascota }}</strong> acaba de ser escaneado.
+        </p>
+        
+        {% if ubicacion and "no compartida" not in ubicacion %}
+        <div style="background-color: #f4f4f4; padding: 15px; border-radius: 8px; margin-top: 20px; text-align: left;">
+            <p style="margin: 0; font-size: 1.1rem; color: #333;">
+                <strong>📍 Última vez visto cerca de:</strong>
+            </p>
+            <p style="margin: 5px 0 0 0; font-size: 1rem; color: #555;">
+                {{ ubicacion }}
+            </p>
+        </div>
+
+        {# --- NUEVO: BOTÓN PARA ABRIR EL MAPA --- #}
+        {% if mapa_url %}
+        <div style="margin-top: 25px;">
+            <a href="{{ mapa_url }}" target="_blank" style="background-color: #4E73DF; color: white; padding: 15px 25px; text-decoration: none; border-radius: 8px; font-weight: bold;">
+                Ver en el Mapa
+            </a>
+        </div>
+        {% endif %}
+        {# --- FIN DEL BOTÓN --- #}
+
+        {% endif %}
+
+        <p style="margin-top: 30px;">
+            ¡Te recomendamos estar atento a posibles llamadas o mensajes!
+        </p>
+        <p style="margin-top: 30px; font-size: 0.9rem; color: #888;">
+            - El equipo de HelpMyPets
+        </p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+venv\Scripts\activate
+python app.py
+
+
+jaime1234-jaime1234
+admin1234

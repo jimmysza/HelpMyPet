@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/logo.webp') }}">
+    <meta charset="UTF-8">
+    <title>Carrito de Compras - HelpMyPets</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+    <style>
+        body {
+            display: flex;
+        }
+        .cart-container {
+            max-width: 100%;
+            margin: 20px 0;
+            width: 100%;
+
+            padding: 20px 60px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding: 20px 0px;
+        }
+
+        .cart-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 20px;
+        }
+
+        .item-details {
+            flex-grow: 1;
+        }
+
+        .item-actions {
+            text-align: right;
+        }
+
+        .cart-total {
+
+            position: relative;
+            text-align: right;
+            font-size: 1.5rem;
+            margin-top: 30px;
+        }
+
+        .btn-remove:hover {
+            outline: 1px solid #dc3545;
+            outline-offset: 3px
+        }
+
+        .btn-remove {
+            margin-top: 15px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+
+        .return {
+            height: fit-content;
+            bottom: 15px;
+            left: 15px;
+        }
+
+        h1 {
+            padding: 0px 0px 35px;
+            border-bottom: 1px solid black;
+        }
+
+        .producto-title {
+            font-size: 20px;
+            padding-top: 20px;
+            font-weight: bold;
+        }
+
+        h3 {
+            font-size: 30px;
+            color: white;
+        }
+
+        .btn-success {
+            margin-top: 14px;
+            background-color: white;
+            color: var(--hover-btn);
+            padding: 8px 14px;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+
+        .btn-success:hover {
+            outline: 1px solid white;
+            outline-offset: 3px
+        }
+
+
+        .contain-total {
+            min-width: 300px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 100px 0px;
+            align-items: center;
+
+            background-color: var(--fondo-oscuro);
+        }
+
+        .volver {
+            width: fit-content;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 15px;
+            padding: 4px 10px;
+            margin: 10px 0px;
+            border: 1px solid var(--fondo-oscuro);
+            background-color: var(--hover-btn);
+            color: white;
+            border-radius: 8px;
+        }
+
+        .volver:hover {
+            background-color: var(--fondo-oscuro);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cart-container">
+        <h1>Tu Carrito de Compras</h1>
+
+        <p class="producto-title">productos</p>
+        {% if session.cart %}
+        {% for item in session.cart.values() %}
+        <div class="cart-item">
+            <img src="{{ url_for('static', filename='images/' + item.imagen) }}">
+            <div class="item-details">
+                <h3>{{ item.nombre }}</h3>
+                <p>Cantidad: {{ item.cantidad }}</p>
+                <p>Precio: ${{ "%.2f"|format(item.precio) }}</p>
+            </div>
+            <div class="item-actions">
+                <p>Subtotal: <strong>${{ "%.2f"|format(item.precio * item.cantidad) }}</strong></p>
+                <form method="post" action="{{ url_for('remove_from_cart', producto_id=item.id) }}">
+                    <button type="submit" class="btn-remove">Eliminar</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+        <div class="cart-total">
+            <a class="return" href="{{ url_for('home') }}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                    <path fill="currentColor"
+                        d="m4 10l-.707.707L2.586 10l.707-.707zm17 8a1 1 0 1 1-2 0zM8.293 15.707l-5-5l1.414-1.414l5 5zm-5-6.414l5-5l1.414 1.414l-5 5zM4 9h10v2H4zm17 7v2h-2v-2zm-7-7a7 7 0 0 1 7 7h-2a5 5 0 0 0-5-5z" />
+                </svg>
+                <span>Seguir Comprando</span>
+            </a>
+
+        </div>
+
+    </div>
+    <div class="contain-total">
+        <h3>Total: ${{ "%.2f"|format(total_carrito) }}</h3>
+        <a href="{{ url_for('checkout') }}" class="btn-success">Proceder al Pago</a>
+        {% else %}
+        <p>Tu carrito está vacío.</p>
+        <a href="{{ url_for('home') }}#shop" class="volver">Volver a la tienda</a>
+        {% endif %}
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,9 @@
+# Entorno Virtual
+venv/
+
+# Archivos compilados de Python
+__pycache__/
+*.pyc
+
+# Archivo de variables de entorno (¡CRÍTICO!)
+.env

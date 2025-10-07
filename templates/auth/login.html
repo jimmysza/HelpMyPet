@@ -1,0 +1,126 @@
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Iniciar Sesión - HelpMyPet</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/logo.webp') }}">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-messages">
+        {% for category, message in messages %}
+        <div class=" alert alert-success {{ category }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+
+
+    <img class="image-bg" src="../static/images/bgLogin.webp" alt="">
+
+    <a class="return" href="{{ url_for('home') }}">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                d="m4 10l-.707.707L2.586 10l.707-.707zm17 8a1 1 0 1 1-2 0zM8.293 15.707l-5-5l1.414-1.414l5 5zm-5-6.414l5-5l1.414 1.414l-5 5zM4 9h10v2H4zm17 7v2h-2v-2zm-7-7a7 7 0 0 1 7 7h-2a5 5 0 0 0-5-5z" />
+        </svg>
+        <span>Anterior pagina</span>
+    </a>
+
+
+    <div class="alinear">
+
+
+        <div class="login-root">
+
+
+
+            <div class="login-icon">
+
+
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                    <path fill="#000"
+                        d="M12 21v-2h7V5h-7V3h7q.825 0 1.413.588T21 5v14q0 .825-.587 1.413T19 21zm-2-4l-1.375-1.45l2.55-2.55H3v-2h8.175l-2.55-2.55L10 7l5 5z" />
+                </svg>
+            </div>
+
+            <h1 class="p-bold">Ingresa con tu usuario</h1>
+            <p class="text-sma">ingresa sesion y ten a salvo tus mascotas</p>
+
+            <form action="{{ url_for('login') }}" method="post">
+                <div class="input">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                        <path fill="#BFC2CF"
+                            d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2zm-2 0l-8 5l-8-5zm0 12H4V8l8 5l8-5z" />
+                    </svg>
+                    <input type="text" id="nombre_usuario" name="nombre_usuario" required
+                        placeholder="Nombre de usuario" minlength="1" maxlength="20">
+                </div>
+
+                <div class="input relative">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                        <path fill="#BFC2Cf"
+                            d="M20 12c0-1.103-.897-2-2-2h-1V7c0-2.757-2.243-5-5-5S7 4.243 7 7v3H6c-1.103 0-2 .897-2 2v8c0 1.103.897 2 2 2h12c1.103 0 2-.897 2-2zM9 7c0-1.654 1.346-3 3-3s3 1.346 3 3v3H9z" />
+                    </svg>
+
+                    <input type="password" id="contrasena" name="contrasena" required placeholder="Contraseña"
+                        minlength="1" maxlength="40" class="pr-10">
+
+                    <!-- Botón para mostrar/ocultar contraseña -->
+                    <button type="button" id="togglePassLogin"
+                        class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 password-toggle ">
+                        <!-- Ojo abierto -->
+                        <svg id="eyeOpenLogin" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+
+                        <!-- Ojo cerrado -->
+                        <svg id="eyeClosedLogin" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a10.05 10.05 0 011.658-3.248M9.88 9.88A3 3 0 0114.12 14.12M20.12 20.12L3.88 3.88" />
+                        </svg>
+                    </button>
+                </div>
+
+
+                <div class="forgot-password">
+                    <a href="{{ url_for('forgot_password') }}">olvidaste la contraseña?</a>
+                </div>
+
+                <button type="submit" class="login-button">Unete</button>
+
+                <p class="register">¿no tienes una cuenta? <a href="{{ url_for('registro') }}">registraste</a></p>
+
+            </form>
+        </div>
+    </div>
+    <script>
+        const togglePassLogin = document.getElementById("togglePassLogin");
+        const inputLogin = document.getElementById("contrasena");
+        const eyeOpenLogin = document.getElementById("eyeOpenLogin");
+        const eyeClosedLogin = document.getElementById("eyeClosedLogin");
+
+        togglePassLogin.addEventListener("click", () => {
+            const isPassword = inputLogin.getAttribute("type") === "password";
+            inputLogin.setAttribute("type", isPassword ? "text" : "password");
+
+            eyeOpenLogin.classList.toggle("hidden", !isPassword);
+            eyeClosedLogin.classList.toggle("hidden", isPassword);
+        });
+    </script>
+
+    <script src="{{ url_for('static', filename='js/alert.js') }}"></script>
+</body>
+
+</html>

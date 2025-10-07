@@ -1,0 +1,438 @@
+    <!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/adminBd.css') }}">
+
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/logo.webp') }}">
+
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>HelpMyPets | Mascotas</title>
+
+</head>
+
+<body>
+    <section class="container-manager ">
+
+        <!-- Sidebar -->
+        
+        {% include 'componentes/sidebar.html' %}
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <div class="header_db">
+
+                <div class="flex-c gap-3">
+                    <svg id="hideBar" class="hidebar-dashboard" xmlns="http://www.w3.org/2000/svg" width="24"
+                        height="24" viewBox="0 0 24 24">
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                            stroke-width="1.5"
+                            d="M15 3.5v17M3 9.4c0-2.24 0-3.36.436-4.216a4 4 0 0 1 1.748-1.748C6.04 3 7.16 3 9.4 3h5.2c2.24 0 3.36 0 4.216.436a4 4 0 0 1 1.748 1.748C21 6.04 21 7.16 21 9.4v5.2c0 2.24 0 3.36-.436 4.216a4 4 0 0 1-1.748 1.748C17.96 21 16.84 21 14.6 21H9.4c-2.24 0-3.36 0-4.216-.436a4 4 0 0 1-1.748-1.748C3 17.96 3 16.84 3 14.6z" />
+                    </svg>
+                    <nav aria-label="Breadcrumb">
+                        <ol class="breadcrumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+                            <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                                <a itemprop="item" href="/">
+                                    <span itemprop="name">Inicio</span>
+                                </a>
+                                <meta itemprop="position" content="1" />
+                            </li>
+
+                            <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                                <a itemprop="item" >
+                                    <span itemprop="name">mascotas</span>
+                                </a>
+                                <meta itemprop="position" content="2" />
+                            </li>
+                            
+                        </ol>
+                    </nav>
+
+                </div>
+            </div>
+
+
+            <!-- Filtros y Botones -->
+            <div class="filtro_db">
+
+                <div class="Identifier-Dashboard">
+                    <div class="svg-contain">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 16 16">
+                            <path fill="#000"
+                                d="M8.5 3.875C8.5 2.938 9.138 2 10.125 2s1.625.938 1.625 1.875s-.638 1.875-1.625 1.875S8.5 4.812 8.5 3.875m-6.125.375C1.388 4.25.75 5.188.75 6.125S1.388 8 2.375 8S4 7.062 4 6.125S3.362 4.25 2.375 4.25m11.25 0c-.987 0-1.625.938-1.625 1.875S12.638 8 13.625 8s1.625-.938 1.625-1.875s-.638-1.875-1.625-1.875M5.875 2c-.987 0-1.625.938-1.625 1.875S4.888 5.75 5.875 5.75S7.5 4.812 7.5 3.875S6.862 2 5.875 2M8 7a5 5 0 0 0-5 5c0 1.298 1.212 2 2.285 2h5.43C11.788 14 13 13.298 13 12a5 5 0 0 0-5-5" />
+                        </svg>
+                    </div>
+                    <div class="id-content">
+                        <h1>Mascotas</h1>
+                        <p>Organiza tus Mascotas y cuida de ellas</p>
+                    </div>
+                </div>
+
+                <div class="flex-c gap-1 filtros-btns">
+                
+                   
+                    <!--Btn Agregar-->
+                    <div class="">
+
+                        <a class="add-btn hover-btn flex-c gap-2 items-center justify-center text-open-add" id="open-add-modal">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
+                                <path fill="#fff"
+                                    d="M12 4c4.411 0 8 3.589 8 8s-3.589 8-8 8s-8-3.589-8-8s3.589-8 8-8m0-2C6.477 2 2 6.477 2 12s4.477 10 10 10s10-4.477 10-10S17.523 2 12 2m5 9h-4V7h-2v4H7v2h4v4h2v-4h4z"
+                                    stroke-width="0.5" stroke="#fff" />
+                            </svg>
+                            Agregar Mascotas</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla de Mascotas -->
+            <div class="table_db">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="id-td">Id</th>
+                            <th>Nombre</th>
+                            <th>Dueño</th>
+                            <th>Estado</th>
+                            <th class="foto-mascota">Qr</th>
+                            <th class="foto-mascota">Foto</th>
+                            <th class="acciones">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for mascota in mascotas %}
+                        <tr>
+                            <td>{{ mascota.id }}</td>
+                            <td>{{ mascota.nombre }}</td>
+                            <td>{{ mascota.nombre_dueño }}</td>
+                            <td>
+                                {% if mascota.estado == "activo" %}
+                                <span class="badge success">ACTIVO</span>
+                                {% else %}
+                                <span class="badge danger">PERDIDO</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if mascota.qr_code %}
+                                <img src="{{ url_for('static', filename='uploads/qrcodes/' + mascota.qr_code) }}"
+                                    class="img-thumbnail open-qr"
+                                    data-img-url="{{ url_for('static', filename='uploads/qrcodes/' + mascota.qr_code) }}"
+                                    alt="QR de {{ mascota.nombre }}" width="80">
+
+                                {% else %}
+                                <span>No generado</span>
+                                {% endif %}
+                            </td>
+                            <td class="justify-between items-center foto-mascota">
+                                {% if mascota.foto %}
+                                <img class="img-mascota img-thumbnail open-foto"
+                                    data-img-url="{{ url_for('static', filename='uploads/mascotas/' + mascota.foto) }}"
+                                    src="{{ url_for('static', filename='uploads/mascotas/' + mascota.foto) }}"
+                                    alt="Foto de {{ mascota.nombre }}">
+
+
+                                {% else %}
+                                <span>Sin foto</span>
+                                {% endif %}
+
+                            </td>
+                            <td class="flex justify-between items-center gap-2 mt-6">
+
+
+                                <button type="button" class="add-btn btn_delete open-delete-modal"
+                                    data-id="{{ mascota.id }}" data-nombre="{{ mascota.nombre }}">
+
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
+                                        <g fill="none">
+                                            <path fill="#fff" d="M8 21h8a2 2 0 0 0 2-2V7H6v12a2 2 0 0 0 2 2"
+                                                opacity="0.16" />
+                                            <path stroke="#fff" stroke-linecap="round" stroke-linejoin="round"
+                                                stroke-width="2.5"
+                                                d="M14 11v6m-4-6v6M6 7v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7M4 7h16M7 7l2-4h6l2 4" />
+                                        </g>
+                                    </svg>
+                                </button>
+                                <button type="button" class="btn_edit add-btn edit-btn open-edit-modal"
+                                    data-id="{{ mascota.id }}" data-nombre="{{ mascota.nombre }}"
+                                    data-estado="{{ mascota.estado }}">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
+                                        <g fill="none" stroke="currentColor" stroke-linecap="round"
+                                            stroke-linejoin="round" stroke-width="2">
+                                            <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                            <path
+                                                d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />
+                                        </g>
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        </div>
+        <!-- Modal para Agregar -->
+        <div class="modal modal-add">
+
+            <form method="post" action="{{ url_for('nueva_mascota') }}" enctype="multipart/form-data">
+                <div class="form-heading">
+                    <h2>Agregar Mascota</h2>
+                    <p>Agrega los datos de la Mascota</p>
+                    <span class=" close-modal close-btn-modal">&times;</span>
+                </div>
+
+                <div class="inputs-form">
+
+                    <label for="nombre">Nombre Mascota <span class="red">*</span></label>
+                    <input id="nombre" type="text" name="nombre" required />
+
+
+
+
+                    <div class=" div6 input-img">
+                        <label for="file" class="file-upload-label">
+                            <div class="file-upload-design">
+                                <svg viewBox="0 0 640 512" height="1em">
+                                    <path
+                                        d="M144 480C64.5 480 0 415.5 0 336c0-62.8 40.2-116.2 96.2-135.9c-.1-2.7-.2-5.4-.2-8.1c0-88.4 71.6-160 160-160c59.3 0 111 32.2 138.7 80.2C409.9 102 428.3 96 448 96c53 0 96 43 96 96c0 12.2-2.3 23.8-6.4 34.6C596 238.4 640 290.1 640 352c0 70.7-57.3 128-128 128H144zm79-217c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l39-39V392c0 13.3 10.7 24 24 24s24-10.7 24-24V257.9l39 39c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-80-80c-9.4-9.4-24.6-9.4-33.9 0l-80 80z">
+                                    </path>
+                                </svg>
+                                <div class="flex-c">
+
+
+                                    <p class="bold">Arrastra y suelta</p>
+                                    <p>o</p>
+                                    <span class="browse-button">Buscar archivo</span>
+                                </div>
+                            </div>
+                            <input id="file" type="file" name="foto" />
+                        </label>
+                    </div>
+                    <div class="preview-container" style="margin-top:10px;">
+                        <img id="preview" src="" alt="Vista previa"
+                            style="display:none; max-width:200px; border:1px solid #ccc; border-radius:8px;" />
+                    </div>
+
+                    <div class="btnSubmit">
+                        <button type="submit" class="btn-submit">Agregar</button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+
+        <!-- Modal para Eliminar , borre close btn-->
+        <div class="modal modal-delete">
+
+            <form class="card" id="delete-form" method="post" action="">
+                <div class="header">
+                    <div class="image">
+                        <svg aria-hidden="true" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"
+                            fill="none">
+                            <path
+                                d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"
+                                stroke-linejoin="round" stroke-linecap="round"></path>
+                        </svg>
+                    </div>
+                    <div class="content">
+                        <span class="title">Eliminando Mascota</span>
+                        <p class="message" id="delete-confirmation-message">
+                            ¿Estás seguro de que quieres eliminar esta mascota? Sus datos serán eliminados
+                            permanentemente.
+                        </p>
+                    </div>
+                    <div class="actions">
+                        <button type="submit" id="delete-confirm-btn" class="delete-btn desactivate">Eliminar</button>
+                        <button class="cancel close-btn-modal" type="button">Cancelar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <!-- Modal para Editar -->
+        <div class="modal modal-add modal-edit" id="actividadMascota">
+
+            <form id="edit-form" method="post" action="">
+                <div class="form-heading">
+                    <h2 id="modalTitle">Editar Mascota</h2>
+                    <p id="modalSubtitle">Edita los datos de la Mascota</p>
+                    <span class="close-modal close-edit">&times;</span>
+                </div>
+
+                <div class="inputs-form">
+                    <label for="edit-nombre">Nombre Mascota <span class="red">*</span></label>
+                    <input id="edit-nombre" type="text" name="nombre" required />
+
+                    <label for="edit-estado" style="margin-top: 15px;">Estado</label>
+                    <select id="edit-estado" name="estado">
+                        <option value="activo">Activo</option>
+                        <option value="perdido">Perdido</option>
+                    </select>
+
+                    <div class="btnSubmit" style="margin-top: 20px;">
+                        <button type="submit" class="btn-submit">Guardar Cambios</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <div class="custom-modal modal-foto">
+        <div class="custom-modal-content">
+            <span class="close-btn-modal-mascota">&times;</span>
+            <h3>FOTO MASCOTA</h3>
+            <img id="modalImageFoto" src="">
+        </div>
+    </div>
+    <div class="custom-modal modal-qr">
+        <div class="custom-modal-content">
+            <span class="close-btn-modal-mascota">&times;</span>
+            <h3>CODIGO QR</h3>
+            <img id="modalImageQr" src="">
+        </div>
+    </div>
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const setupModal = (openBtnElements, modalSelector, imgSelector) => {
+                const modal = document.querySelector(modalSelector);
+                const modalImg = modal.querySelector(imgSelector);
+                const closeBtn = modal.querySelector('.close-btn-modal-mascota');
+
+                if (!modal || !closeBtn) return;
+
+                openBtnElements.forEach(openBtn => {
+                    openBtn.addEventListener('click', () => {
+                        modal.classList.add('show');
+                        modalImg.src = openBtn.dataset.imgUrl;
+                    });
+                });
+
+                closeBtn.addEventListener('click', () => {
+                    modal.classList.remove('show');
+                });
+
+                window.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.classList.remove('show');
+                    }
+                });
+            };
+
+            // Configurar los modales
+            setupModal(document.querySelectorAll('.open-qr'), '.modal-qr', '#modalImageQr');
+
+            setupModal(document.querySelectorAll('.open-foto'), '.modal-foto', '#modalImageFoto');
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Lógica para Previsualizar la Imagen ---
+            const fileInput = document.getElementById('file');
+            if (fileInput) {
+                fileInput.addEventListener('change', function (event) {
+                    const file = event.target.files[0];
+                    const preview = document.getElementById('preview');
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function (e) {
+                            preview.src = e.target.result;
+                            preview.style.display = 'block';
+                        }
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+
+            // --- Lógica para Modal de AGREGAR Mascota ---
+            const addModal = document.querySelector('.modal-add:not(.modal-edit)'); // Selecciona solo el modal de agregar
+            if (addModal) {
+                const openAddModalBtn = document.querySelector('#open-add-modal');
+                const closeAddModalBtn = addModal.querySelector('.close-modal');
+                if (openAddModalBtn) openAddModalBtn.addEventListener('click', () => addModal.style.display = 'block');
+                if (closeAddModalBtn) closeAddModalBtn.addEventListener('click', () => addModal.style.display = 'none');
+            }
+
+            // --- Lógica para Modal de ELIMINAR Mascota ---
+            const deleteModal = document.querySelector('.modal-delete');
+            if (deleteModal) {
+                // ... (el código para eliminar que ya tienes funciona bien, lo dejamos como está)
+                const openDeleteButtons = document.querySelectorAll('.open-delete-modal');
+                const closeDeleteButton = deleteModal.querySelector('.cancel');
+                const deleteConfirmationMessage = document.getElementById('delete-confirmation-message');
+                const deleteForm = document.getElementById('delete-form');
+
+                openDeleteButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const petId = button.dataset.id;
+                        const petName = button.dataset.nombre;
+                        deleteConfirmationMessage.textContent = `¿Estás seguro de que quieres eliminar a "${petName}"?`;
+                        deleteForm.action = `/mascota/eliminar/${petId}`;
+                        deleteModal.style.display = 'block';
+                    });
+                });
+
+                if (closeDeleteButton) {
+                    closeDeleteButton.addEventListener('click', () => {
+                        deleteModal.style.display = 'none';
+                    });
+                }
+            }
+
+            // --- NUEVO: Lógica para Modal de EDITAR Mascota ---
+            const editModal = document.querySelector('.modal-edit');
+            if (editModal) {
+                const openEditButtons = document.querySelectorAll('.open-edit-modal');
+                const closeEditButton = editModal.querySelector('.close-edit');
+                const editForm = document.getElementById('edit-form');
+                const editNombreInput = document.getElementById('edit-nombre');
+                const editEstadoSelect = document.getElementById('edit-estado');
+
+                openEditButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const petId = button.dataset.id;
+                        const petName = button.dataset.nombre;
+                        const petEstado = button.dataset.estado;
+
+                        // 1. Rellena el formulario con los datos de la mascota
+                        editNombreInput.value = petName;
+                        editEstadoSelect.value = petEstado;
+
+                        // 2. Configura la URL del formulario para que apunte a la mascota correcta
+                        editForm.action = `/mascota/editar/${petId}`;
+
+                        // 3. Muestra el modal
+                        editModal.style.display = 'block';
+                    });
+                });
+
+                if (closeEditButton) {
+                    closeEditButton.addEventListener('click', () => {
+                        editModal.style.display = 'none';
+                    });
+                }
+            }
+
+            // --- CERRAR MODALES HACIENDO CLIC FUERA ---
+            window.addEventListener('click', (e) => {
+                if (e.target == addModal) addModal.style.display = 'none';
+                if (e.target == deleteModal) deleteModal.style.display = 'none';
+                if (e.target == editModal) editModal.style.display = 'none';
+            });
+        });
+    </script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HelpMyPets</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/logo.webp') }}">
+
+    <link rel="stylesheet" href="../static/css/main.css">
+    <link rel="stylesheet" href="../static/css/global.css">
+</head>
+
+<body>
+
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+
+    <p class="alert alert-info {{ category }}">{{ message }}</p>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+    <header class="header" id="header">
+        <nav class="navbar container">
+            <a href="#" class="brand">HelpMyPet</a>
+            <div class="burger" id="burger">
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+            </div>
+            <div class="menu" id="menu">
+                <ul class="menu-inner">
+                    <li class="menu-item"><a href="#main" class="menu-link">Principal</a></li>
+                    <li class="menu-item"><a href="#shop" class="menu-link">Tienda</a></li>
+                    <li class="menu-item"><a href="#lost" class="menu-link">Perdidos</a></li>
+                    {% if nombre_usuario %}
+
+                    <li class="nav-perfil">
+                        <a href="{{ url_for('view_cart') }}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                                <path fill="none" stroke="#fff" stroke-linecap="square" stroke-width="2"
+                                    d="M1 2h3l3 11l-1 4h15M7 21a1 1 0 1 1-2 0a1 1 0 0 1 2 0Zm14 0a1 1 0 1 1-2 0a1 1 0 0 1 2 0ZM7 13h12l3-9H4.545z" />
+                            </svg>
+                            {# Esto muestra el número de productos en el carrito #}
+                            {% if session.cart %}
+                            <span class="cart-count">({{ session.cart|length }})</span>
+                            {% endif %}
+                        </a>
+                        <a href="{{ url_for('dashboard_usuario') }}"><img src="../static/images/perfil.webp" alt=""></a>
+                    </li>
+                    {% else %}
+                    <li class="nav-forms">
+                        <a href="{{ url_for('view_cart') }}" class="cart-svg">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                                <path fill="none" stroke="#fff" stroke-linecap="square" stroke-width="2"
+                                    d="M1 2h3l3 11l-1 4h15M7 21a1 1 0 1 1-2 0a1 1 0 0 1 2 0Zm14 0a1 1 0 1 1-2 0a1 1 0 0 1 2 0ZM7 13h12l3-9H4.545z" />
+                            </svg>
+                            {# Esto muestra el número de productos en el carrito #}
+                            {% if session.cart %}
+                            <span class="cart-count">({{ session.cart|length }})</span>
+                            {% endif %}
+                        </a>
+                        <a href="{{ url_for('login') }}">Iniciar Sesion</a>
+                        <a href="{{ url_for('registro') }}">Unete Gratis</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main" id="main">
+        <section class="section banner banner-section">
+            <div class="container banner-column">
+                <img class="banner-image" src="../static/images/perroM.webp" alt="Illustration">
+                <div class="banner-inner">
+                    <h1 class="heading-xl">Mantén a tu mascota siempre segura, donde sea que vaya</h1>
+                    <p class="paragraph">
+                        Con nuestro collar inteligente podrás
+                        rastrear a tu perro o gato en tiempo real. Tranquilidad y seguridad en la palma de tu mano
+                    </p>
+                    <a href="{{ url_for('registro') }}" class="btn btn-darken btn-inline">
+                        Comienza Gratis
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                            <path fill="currentColor"
+                                d="M11.707 5.293a1 1 0 0 1 0 1.414L7.414 11H19a1 1 0 1 1 0 2H7.414l4.293 4.293a1 1 0 0 1-1.414 1.414l-6-6a1 1 0 0 1 0-1.414l6-6a1 1 0 0 1 1.414 0" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <section class="shop" id="shop">
+        <h2>Elige el Collar ideal para tu mejor amigo</h2>
+        <p>Collares inteligentes resistentes al agua, con batería de larga duración y GPS de alta precisión. Diseñados
+            para la comodidad y seguridad de tu mascota.</p>
+
+        <div class="cards">
+
+            {# --- INICIO DEL BUCLE DE PRODUCTOS --- #}
+            {% for producto in productos %}
+
+            {# El enlace apuntará a una futura página de detalle #}
+            <a class="card" href="{{ url_for('detalle_producto', producto_id=producto.id) }}">
+
+                {# La imagen viene de la base de datos #}
+                <img src="{{ url_for('static', filename='images/' + producto.imagen) }}"
+                    alt="Foto de {{ producto.nombre }}">
+
+                <div class="content-card">
+                    <div class="texts-card">
+                        <h3>{{ producto.nombre }}</h3>
+                        <p>{{ producto.descripcion }}</p>
+                    </div>
+                    <div class="price">
+                        <span>${{ "%.2f"|format(producto.precio) }}</span>
+                    </div>
+                </div>
+            </a>
+
+            {% endfor %}
+            {# --- FIN DEL BUCLE --- #}
+
+        </div>
+    </section>
+
+
+    <section class="Missed-Pets" id="lost">
+        <h2>Mascotas Reportadas como Perdidas</h2>
+
+        <div class="carousel-container">
+            <button class="arrow prev">‹</button>
+
+            <div class="mascotas-perdidas">
+                {% for mascota in mascotas_perdidas %}
+                <div class="card-perdidas">
+                    {% if mascota.foto %}
+                    <img src="{{ url_for('static', filename='uploads/mascotas/' + mascota.foto) }}"
+                        alt="Foto de {{ mascota.nombre }}">
+                    {% else %}
+                    <img src="{{ url_for('static', filename='images/default-pet.png') }}" alt="Sin foto">
+                    {% endif %}
+                    <h3>{{ mascota.nombre }}</h3>
+                    <p>Dueño: {{ mascota.nombre_dueño }}</p>
+                    <a href="{{ url_for('perfil_mascota', mascota_id=mascota.id) }}" class="btn-ver-info">
+                        Ver Información
+                    </a>
+                </div>
+                {% else %}
+                <div class="mensaje-no-perdidos">
+                    <h3>¡Buenas Noticias!</h3>
+                    <p>No hay mascotas reportadas como perdidas en este momento.</p>
+                </div>
+                {% endfor %}
+            </div>
+
+            <button class="arrow next">›</button>
+        </div>
+
+    </section>
+
+
+
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <!-- Columna 1 -->
+            <div class="footer-col">
+                <h2>HelpMyPet</h2>
+                <p>Tu aliado en el cuidado y bienestar de tus mascotas.</p>
+            </div>
+
+            <!-- Columna 2 -->
+            <div class="footer-col">
+                <h3>Pagina</h3>
+                <ul>
+                    <li><a href="#main">Inicio</a></li>
+                    <li><a href="#shop">Tienda</a></li>
+                    <li><a href="#lost">Mascotas Perdidas</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Columna 3 -->
+            <div class="footer-col">
+                <h3>Integrantes</h3>
+                <ul>
+                    <li><a href="#">Antonio</a></li>
+                    <li><a href="#">Jaime Perez</a></li>
+                    <li><a href="#">Victor</a></li>
+                    <li><a href="#">Weimar</a></li>
+                </ul>
+            </div>
+
+            <!-- Columna 4 -->
+            <div class="footer-col">
+                <h3>Community</h3>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Forum</a></li>
+                    <li><a href="#">Discord</a></li>
+                    <li><a href="#">Twitter</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="footer-bottom">
+            <p>&copy; 2025 CompanyName. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/alert.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>

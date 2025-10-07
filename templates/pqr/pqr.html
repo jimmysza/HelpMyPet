@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/adminBd.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pqr.css') }}">
+
+
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/logo.webp') }}">
+
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>HelpMyPets | Peticion</title>
+
+</head>
+
+<body>
+    <section class="container-manager ">
+
+        <!-- Sidebar -->
+
+        {% include 'componentes/sidebar.html' %}
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <div class="header_db">
+
+                <div class="flex-c gap-3">
+                    <svg id="hideBar" class="hidebar-dashboard" xmlns="http://www.w3.org/2000/svg" width="24"
+                        height="24" viewBox="0 0 24 24">
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                            stroke-width="1.5"
+                            d="M15 3.5v17M3 9.4c0-2.24 0-3.36.436-4.216a4 4 0 0 1 1.748-1.748C6.04 3 7.16 3 9.4 3h5.2c2.24 0 3.36 0 4.216.436a4 4 0 0 1 1.748 1.748C21 6.04 21 7.16 21 9.4v5.2c0 2.24 0 3.36-.436 4.216a4 4 0 0 1-1.748 1.748C17.96 21 16.84 21 14.6 21H9.4c-2.24 0-3.36 0-4.216-.436a4 4 0 0 1-1.748-1.748C3 17.96 3 16.84 3 14.6z" />
+                    </svg>
+                    <nav aria-label="Breadcrumb">
+                        <ol class="breadcrumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+                            <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                                <a itemprop="item" href="/">
+                                    <span itemprop="name">Inicio</span>
+                                </a>
+                                <meta itemprop="position" content="1" />
+                            </li>
+
+                            <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                                <a itemprop="item">
+                                    <span itemprop="name">Peticiones Quejas Reclamos</span>
+                                </a>
+                                <meta itemprop="position" content="2" />
+                            </li>
+
+                        </ol>
+                    </nav>
+
+                </div>
+            </div>
+
+
+            <!-- Filtros y Botones -->
+            <div class="filtro_db">
+
+                <div class="Identifier-Dashboard">
+                    <div class="svg-contain">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26">
+                            <path fill="#000"
+                                d="M13 0C5.925 0 0 5.08 0 11.5c0 3.03 1.359 5.748 3.5 7.781a6.7 6.7 0 0 1-1.094 1.875A16.5 16.5 0 0 1 .375 23.22A1 1 0 0 0 1 25c2.215 0 3.808-.025 5.25-.406c1.29-.342 2.399-1.058 3.531-2.063c1.03.247 2.093.469 3.219.469c7.075 0 13-5.08 13-11.5S20.075 0 13 0m0 2c6.125 0 11 4.32 11 9.5S19.125 21 13 21c-1.089 0-2.22-.188-3.25-.469a1 1 0 0 0-.938.25c-1.125 1.079-1.954 1.582-3.062 1.875c-.51.135-1.494.103-2.188.157c.14-.158.271-.242.407-.407c.786-.96 1.503-1.975 1.719-3.125a1 1 0 0 0-.344-.937C3.249 16.614 2 14.189 2 11.5C2 6.32 6.875 2 13 2m-1.906 3.906a1 1 0 0 0-.469.25l-1.5 1.407l1.344 1.468l1.187-1.125h2.406L15 8.97v1.469l-2.563 1.718A1 1 0 0 0 12 13v2h2v-1.438l2.563-1.718A1 1 0 0 0 17 11V8.594a1 1 0 0 0-.25-.656l-1.5-1.688a1 1 0 0 0-.75-.344h-3.188a1 1 0 0 0-.218 0M12 16v2h2v-2z" />
+                        </svg>
+                    </div>
+                    <div class="id-content">
+                        <h1>Peticiones Quejas Reclamos</h1>
+                        <p>Realiza tus Peticiones, Quejas, Reclamos. para mejorar HelpMyPet</p>
+                    </div>
+                </div>
+
+                <div class="flex-c gap-1 filtros-btns">
+
+
+                    <!--Btn Agregar-->
+                    <div class="">
+
+                        <a class="add-btn hover-btn flex-c gap-2 items-center justify-center text-open-add"
+                            id="open-add-modal">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
+                                <path fill="#fff"
+                                    d="M12 4c4.411 0 8 3.589 8 8s-3.589 8-8 8s-8-3.589-8-8s3.589-8 8-8m0-2C6.477 2 2 6.477 2 12s4.477 10 10 10s10-4.477 10-10S17.523 2 12 2m5 9h-4V7h-2v4H7v2h4v4h2v-4h4z"
+                                    stroke-width="0.5" stroke="#fff" />
+                            </svg>
+                            Agregar PQR</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cards-pqr">
+
+                {% for pqr in pqr_list %}
+                <div class="card">
+
+                    <div class="text">
+                        <div class="scrollbar-glass {% if pqr.estado == 'abierto' %}black-alert{% endif %}
+                    {% if pqr.estado == 'en_proceso' %}blue-alert{% endif %}
+                    {% if pqr.estado == 'resuelto' %}green-alert{% endif %}">{{ pqr.estado|capitalize }}
+
+                        </div>
+                        <div class="title">
+                            {{ pqr.asunto }}
+                            <div class="tooltip">
+                                <div class="tooltip-spacing">
+                                    <div class="tooltip-bg1"></div>
+                                    <div class="tooltip-bg2"></div>
+                                    <div class="tooltip-text">?</div>
+                                </div>
+                            </div>
+                            <svg class="popup-bg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 130" height="130"
+                                width="300">
+                                <path
+                                    d="M36.5 12.695c15.9-2.4 32.556-4.284 82.977-3.815 79.67.74 121.785.26 145.294 5.51 18.483 4.13 34.333 11.696 33.382 32.11l-1.696 36.39c-1.01 21.68-11.678 29.377-21.934 30.838-14.884 2.12-29.72 3.52-54.512-.848C232.522 118.263 233.5 129 233.5 129s-1.992-7.686-32.218-14c-17.933-5.043-118.204 3.687-163.51-2.544-21.317-2.932-33.706-8.26-34.228-27.022L2.272 39.717c-.46-16.58 12.34-23.718 34.23-27.022z"
+                                    fill="#303030" stroke="#000" />
+                            </svg>
+                            <svg class="popup-outline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 130"
+                                height="130" width="300">
+                                <g stroke-width="2" stroke-linecap="round">
+                                    <path class="popup-outline-left"
+                                        d="M233.5 129s-1.992-7.686-32.218-14c-17.933-5.043-118.204 3.687-163.51-2.544-21.317-2.932-33.706-8.26-34.228-27.022L2.272 39.717c-.46-16.58 12.34-23.718 34.23-27.022 15.897-2.4 32.554-4.284 82.975-3.815"
+                                        fill="none" stroke="#303030" />
+                                    <path class="popup-outline-right"
+                                        d="M119.477 8.88c79.67.74 121.785.26 145.294 5.51 18.483 4.13 34.333 11.696 33.382 32.11l-1.696 36.39c-1.01 21.68-11.678 29.377-21.934 30.838-14.884 2.12-29.72 3.52-54.512-.848C232.522 118.263 233.5 129 233.5 129"
+                                        fill="none" stroke="#303030" />
+                                </g>
+                            </svg>
+                            <div class="popup-text">
+                                Tu mensaje sera respondido en un plazo de 48hrs habiles.
+                            </div>
+                        </div>
+
+
+                        <div class="info">
+                            {{ pqr.descripcion }}
+                        </div>
+                        {% if pqr.respuesta_admin %}
+                        <div class="respuesta">
+                            <p>{{ pqr.respuesta_admin }}</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="buttons">
+                        <button class="button" id="btn-ver">Ver mas informacion!</button>
+                    </div>
+                </div>
+
+                {% else %}
+                <p class="text-center mt-5">Aún no has enviado ningún reporte. ¡Usa el botón "Agregar PQR" para empezar!
+                </p>
+                {% endfor %}
+
+            </div>
+
+        </main>
+
+        </div>
+        <!-- Modal para Agregar -->
+        <div class="modal modal-add">
+
+            <form method="post" action="{{ url_for('crear_pqr') }}">
+                <div class="form-heading">
+                    <h2>Agregar PQR</h2>
+                    <p>Agrega los datos de la PQR</p>
+                    <span class=" close-modal close-btn-modal">&times;</span>
+                </div>
+
+                <div class="inputs-form">
+
+                    <label for="asunto">Asunto <span class="red">*</span></label>
+                    <input id="asunto" type="text" name="asunto" required />
+
+                    <label for="descripcion">Descripcion <span class="red">*</span></label>
+
+                    <textarea id="descripcion" type="text" name="descripcion" rows="5" required></textarea>
+
+
+                    <div class="btnSubmit">
+                        <button type="submit" class="btn-submit">Enviar Reporte</button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+
+        <!-- Modal para Eliminar , borre close btn-->
+        <div class="modal modal-delete">
+
+            <form class="card" id="delete-form" method="post" action="">
+                <div class="header">
+                    <div class="image">
+                        <svg aria-hidden="true" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"
+                            fill="none">
+                            <path
+                                d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"
+                                stroke-linejoin="round" stroke-linecap="round"></path>
+                        </svg>
+                    </div>
+                    <div class="content">
+                        <span class="title">Eliminando Repote</span>
+                        <p class="message" id="delete-confirmation-message">
+                            ¿Estás seguro de que quieres eliminar esta Repote? Sus datos serán eliminados
+                            permanentemente.
+                        </p>
+                    </div>
+                    <div class="actions">
+                        <button type="submit" id="delete-confirm-btn" class="delete-btn desactivate">Eliminar</button>
+                        <button class="cancel close-btn-modal" type="button">Cancelar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+    </section>
+
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const setupModal = (openBtnElements, modalSelector, imgSelector) => {
+                const modal = document.querySelector(modalSelector);
+                const modalImg = modal.querySelector(imgSelector);
+                const closeBtn = modal.querySelector('.close-btn-modal-mascota');
+
+                if (!modal || !closeBtn) return;
+
+                openBtnElements.forEach(openBtn => {
+                    openBtn.addEventListener('click', () => {
+                        modal.classList.add('show');
+                        modalImg.src = openBtn.dataset.imgUrl;
+                    });
+                });
+
+                closeBtn.addEventListener('click', () => {
+                    modal.classList.remove('show');
+                });
+
+                window.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.classList.remove('show');
+                    }
+                });
+            };
+
+            // Configurar los modales
+            setupModal(document.querySelectorAll('.open-qr'), '.modal-qr', '#modalImageQr');
+
+            setupModal(document.querySelectorAll('.open-foto'), '.modal-foto', '#modalImageFoto');
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Lógica para Previsualizar la Imagen ---
+            const fileInput = document.getElementById('file');
+            if (fileInput) {
+                fileInput.addEventListener('change', function (event) {
+                    const file = event.target.files[0];
+                    const preview = document.getElementById('preview');
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function (e) {
+                            preview.src = e.target.result;
+                            preview.style.display = 'block';
+                        }
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+
+            // --- Lógica para Modal de AGREGAR Mascota ---
+            const addModal = document.querySelector('.modal-add:not(.modal-edit)'); // Selecciona solo el modal de agregar
+            if (addModal) {
+                const openAddModalBtn = document.querySelector('#open-add-modal');
+                const closeAddModalBtn = addModal.querySelector('.close-modal');
+                if (openAddModalBtn) openAddModalBtn.addEventListener('click', () => addModal.style.display = 'block');
+                if (closeAddModalBtn) closeAddModalBtn.addEventListener('click', () => addModal.style.display = 'none');
+            }
+
+            // --- CERRAR MODALES HACIENDO CLIC FUERA ---
+            window.addEventListener('click', (e) => {
+                if (e.target == addModal) addModal.style.display = 'none';
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+    // Selecciona todos los botones "Ver más información"
+    const botones = document.querySelectorAll(".button");
+
+    botones.forEach(btn => {
+        btn.addEventListener("click", () => {
+            // Buscar la card más cercana
+            const card = btn.closest(".card");
+            // Buscar la respuesta dentro de esa card
+            const respuesta = card.querySelector(".respuesta");
+
+            if (!respuesta) return;
+
+            // Mostrar u ocultar con animación
+            respuesta.classList.toggle("showCard");
+
+            // Cambiar el texto del botón
+            if (respuesta.classList.contains("showCard")) {
+                btn.textContent = "Ocultar información";
+            } else {
+                btn.textContent = "Ver más información!";
+            }
+        });
+    });
+});
+
+
+
+    </script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+
+</html>
